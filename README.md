@@ -2,8 +2,7 @@
 2D space arcade game developed in Python using Pygame. University team project.
 # 🚀 Space Defender: Last Frontier
 
-![Space Defender](13a05372-ee37-4927-9090-0935a28cd883.png)
-
+![Space Defender](cover.png)
 ![Python](https://img.shields.io/badge/Python-3.12-blue)
 ![Pygame](https://img.shields.io/badge/Pygame-2D-green)
 ![Status](https://img.shields.io/badge/Status-In_Development-orange)
