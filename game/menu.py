@@ -3,21 +3,23 @@ import pygame
 
 
 class Menu:
-    def __init__(self, screen):
+    def __init__(self, screen, title, buttons):
         center_x = screen.get_width() // 2
         title_font = pygame.font.SysFont("arial", 48, bold=True)
-        self.title = title_font.render(
-            "Space Defender: Last Frontier", True, (236, 245, 255)
-        )
+        self.title = title_font.render(title, True, (236, 245, 255))
         self.title_rect = self.title.get_rect(center=(center_x, 170))
 
-        button_font = pygame.font.SysFont("arial", 28)
+        font = pygame.font.SysFont("arial", 28)
         self.buttons = []
+        button_height = 52
+        step = 70
+        group_height = button_height + step * (len(buttons) - 1)
+        first_y = 340 - group_height // 2
 
-        for label, action, y in [("Играть", "playing", 280), ("Выход", "quit", 350)]:
-            rect = pygame.Rect(0, y, 240, 52)
+        for index, (label, action) in enumerate(buttons):
+            rect = pygame.Rect(0, first_y + index * step, 240, button_height)
             rect.centerx = center_x
-            text = button_font.render(label, True, (236, 245, 255))
+            text = font.render(label, True, (236, 245, 255))
             self.buttons.append((rect, text, action))
 
     def handle_event(self, event):
